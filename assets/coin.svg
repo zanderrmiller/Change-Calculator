@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="25%">
+      <stop offset="0%" stop-color="#fff9df"/>
+      <stop offset="60%" stop-color="#f4d65a"/>
+      <stop offset="100%" stop-color="#c99723"/>
+    </radialGradient>
+  </defs>
+  <!-- rim -->
+  <circle cx="100" cy="100" r="96" fill="#b88a2e"/>
+  <!-- face -->
+  <circle cx="100" cy="100" r="78" fill="url(#g)"/>
+  <!-- inner ring -->
+  <circle cx="100" cy="100" r="64" fill="none" stroke="#d8b05a" stroke-width="4"/>
+  <!-- denomination mark -->
+  <text x="100" y="118" text-anchor="middle" font-size="76" fill="#5a3b05" font-family="Arial" font-weight="700">¢</text>
+</svg>

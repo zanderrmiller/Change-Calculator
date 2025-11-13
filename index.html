@@ -2,13 +2,100 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet">
     <meta charset="utf-8">
     <title>Change Calculator</title>
   </head>
   <body>
     <!-- Write your markup here -->
+    <div class="page-wrapper">
+  <h1>Change Calculator</h1>
+  <button id="open-sidebar" class="sidebar-toggle" aria-controls="app-sidebar" aria-expanded="false">☰ Options</button>
+        <form>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="amount-received">How much was received?</label>
+              <input id="amount-received" type="text" inputmode="decimal" pattern="^\d+(\.\d{0,2})?$" placeholder="0.00">
+            </div>
+            <div class="input-group">
+              <label for="amount-due">How much is due?</label>
+              <input id="amount-due" type="text" inputmode="decimal" pattern="^\d+(\.\d{0,2})?$" placeholder="0.00">
+            </div>
+          </div>
+    <!-- Reserved container for error messages so layout doesn't shift when messages appear -->
+    <div id="error-container" class="error-container" aria-live="polite" aria-atomic="true"></div>
+    <button type="button" id="calculate-change">Calculate Change</button>
+      <button type="button" id="reset-form" class="reset-button">Reset</button>
+        </form>
+        <div class="results">
+          <div class="total-change">
+            <p id="total-change-label">Total Change:</p>
+            <p id="total-change-output">0.00</p>
+          </div>
+          <!-- Denomination row: Twenties | Tens | Dollars (center) | Fives | Ones -->
+          <div class="denom-row">
+            <div class="denom-slot">
+              <div class="denom-box card">
+                <p class="denom-label">Twenties</p>
+                <p class="denom-value" id="twenties-output">0</p>
+              </div>
+            </div>
+            <div class="denom-slot">
+              <div class="denom-box card">
+                <p class="denom-label">Tens</p>
+                <p class="denom-value" id="tens-output">0</p>
+              </div>
+            </div>
+            <div class="denom-slot denom-center">
+              <div class="dollars card">
+                <p id="dollars-label">Dollars</p>
+                <p id="dollars-output">0</p>
+              </div>
+            </div>
+            <div class="denom-slot">
+              <div class="denom-box card">
+                <p class="denom-label">Fives</p>
+                <p class="denom-value" id="fives-output">0</p>
+              </div>
+            </div>
+            <div class="denom-slot">
+              <div class="denom-box card">
+                <p class="denom-label">Ones</p>
+                <p class="denom-value" id="ones-output">0</p>
+              </div>
+            </div>
+          </div>
 
-    <!-- Don't forget to add your <script> tag here -->
-
+          <div class="coins-row">
+            <div class="quarters card">
+              <p class="label" id="quarters-label">Quarters</p>
+              <p class="value" id="quarters-output">0</p>
+            </div>
+            <div class="dimes card">
+              <p class="label" id="dimes-label">Dimes</p>
+              <p class="value" id="dimes-output">0</p>
+            </div>
+            <div class="nickels card">
+              <p class="label" id="nickels-label">Nickels</p>
+              <p class="value" id="nickels-output">0</p>
+            </div>
+            <div class="pennies card">
+              <p class="label" id="pennies-label">Pennies</p>
+              <p class="value" id="pennies-output">0</p>
+            </div>
+          </div>
+        </div>
+      <script src="main.js" charset="utf-8"></script>
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="sidebar" aria-hidden="true">
+      <h3>Options</h3>
+      <div class="sidebar-options">
+        <button type="button" id="toggle-animations">Animations: On</button>
+        <button type="button" id="toggle-denoms">Denominations: On</button>
+        <button type="button" id="toggle-dark">Dark mode: Off</button>
+      </div>
+    </aside>
+    </div>
   </body>
 </html>
